@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Market — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Night Market spot the difference game">
+  <header id="hud">
+    <div id="brand">
+      <div id="brand-lantern" aria-hidden="true"></div>
+      <div>
+        <h1>THE NIGHT MARKET</h1>
+        <p id="scene-name">Scene 1 · Lantern Lane</p>
+      </div>
+    </div>
+    <div id="counter" aria-live="polite">
+      <span id="counter-big">5</span>
+      <span id="counter-label">differences<br>to find</span>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div id="meters">
+      <div class="meter"><span class="meter-label">TIME</span><span id="time" class="meter-value">1:30</span></div>
+      <div class="meter"><span class="meter-label">SCORE</span><span id="score" class="meter-value">0</span></div>
+      <div class="meter"><span class="meter-label">STREAK</span><span id="streak" class="meter-value">×1</span></div>
+    </div>
+  </header>
+  <div id="timebar-wrap"><div id="timebar"></div></div>
+
+  <section id="panels">
+    <figure class="panel">
+      <canvas id="panel-left" width="596" height="452"></canvas>
+      <figcaption>ORIGINAL</figcaption>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel">
+      <canvas id="panel-right" width="596" height="452"></canvas>
+      <figcaption>CHANGED</figcaption>
+    </figure>
+  </section>
+
+  <footer id="controls">
+    <p id="howto"><strong>How to play:</strong> click a difference in either picture. Wrong clicks cost 5 seconds. Find all 5 before the lanterns burn out!</p>
+    <div id="buttons">
+      <button id="btn-hint" type="button">Hint <span id="hints-left">(3)</span></button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-sound" type="button">Sound: On</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </div>
+  </footer>
+
+  <nav id="trail" aria-label="Scene progress"></nav>
+
+  <div id="toast" role="status"></div>
+
+  <section id="overlay" class="show">
+    <div id="card">
+      <div id="card-lanterns" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="card-title">THE NIGHT MARKET</h2>
+      <p id="card-sub">A spot-the-difference stroll</p>
+      <p id="card-body">Five stalls, five scenes, <strong>5 hidden changes</strong> in every pair of pictures.
+      Click each change before time runs out — streaks multiply your score, hints cost points.</p>
+      <ul id="card-rules">
+        <li><b>Click</b> a difference in either picture</li>
+        <li><b>Wrong click</b> −5 seconds &nbsp;·&nbsp; <b>Hint (H)</b> rings one change</li>
+        <li><b>Keys:</b> H hint · P pause · R restart · Enter play</li>
+      </ul>
+      <div id="card-stars" aria-hidden="true"></div>
+      <button id="btn-play" type="button">▶&nbsp; Play — Scene 1: Lantern Lane</button>
+      <p id="card-foot">5 scenes · Lantern Lane → Rooftop Finale · harder every stall</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
